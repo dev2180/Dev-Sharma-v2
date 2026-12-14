@@ -63,6 +63,7 @@ html.seen-intro .titles, .titles.is-skipped { display: none; }
 header .navbar-grid .nav-resume { padding: 0.5rem 1.2rem; letter-spacing: 0; }
 .sound-toggle, .back-to-top { border-radius: 999px; background: rgba(13, 11, 16, 0.85); border-color: var(--line); color: var(--text); }
 .scroll-progress { background: var(--primary); }
+@media (min-width: 701px) { .hero-foot { margin-right: max(0px, 6rem - var(--gutter)); } }
 
 /* ─── Hero ───────────────────────────────────────────────────── */
 .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; padding: 7rem var(--gutter) clamp(4rem, 9vh, 7rem);
