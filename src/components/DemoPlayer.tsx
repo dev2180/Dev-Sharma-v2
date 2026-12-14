@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Simulated screen-recording of an engine running a real session.
+ * Scripted walkthrough of how an engine works. Not a screen recording.
  * Behaves like a video: play / pause / restart / seek bar — but it's
  * a live-typed terminal session with keystroke SFX. Zero megabytes.
  *
@@ -66,12 +66,12 @@ const DEADCRYPT_SCRIPT: Frame[] = [
 
 const CAPTURES: Record<string, Capture> = {
   "d-rag": {
-    title: "d-rag — live session capture",
+    title: "d-rag — walkthrough",
     duration: 13600,
     script: DRAG_SCRIPT,
   },
   deadcrypt: {
-    title: "deadcrypt — live session capture",
+    title: "deadcrypt — walkthrough",
     duration: 14800,
     script: DEADCRYPT_SCRIPT,
   },
@@ -146,7 +146,7 @@ export function DemoPlayer({ variant = "d-rag" }: { variant?: "d-rag" | "deadcry
         <span className="terminal-dot" style={{ background: "var(--primary)" }} />
         <span className="terminal-dot" style={{ background: "var(--green)" }} />
         <span style={{ marginLeft: 6 }}>{title}</span>
-        <span style={{ marginLeft: "auto", color: "var(--primary)" }}>● REC</span>
+        <span style={{ marginLeft: "auto", color: "var(--text-mute)" }}>scripted replay</span>
       </div>
 
       {/* screen */}
@@ -158,7 +158,7 @@ export function DemoPlayer({ variant = "d-rag" }: { variant?: "d-rag" | "deadcry
           <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ background: "rgba(4,7,11,0.55)", zIndex: 2 }}>
             <button
               onClick={toggle}
-              aria-label="Play demo"
+              aria-label="Play walkthrough"
               className="flex items-center justify-center pulse-border"
               style={{
                 width: 74, height: 74,
@@ -170,7 +170,7 @@ export function DemoPlayer({ variant = "d-rag" }: { variant?: "d-rag" | "deadcry
               <svg width="22" height="22" viewBox="0 0 24 24" fill="var(--primary)"><polygon points="6 3 21 12 6 21 6 3" /></svg>
             </button>
             <p className="font-mono" style={{ fontSize: "0.75rem", letterSpacing: "0.18em", color: "var(--text-mute)", marginTop: 16 }}>
-              Play the recording
+              Play the walkthrough
             </p>
           </div>
         )}

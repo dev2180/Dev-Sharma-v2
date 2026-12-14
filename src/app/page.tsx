@@ -137,20 +137,20 @@ function Demo() {
   return (
     <section id="demo" className="demo w-full max-w-5xl mx-auto px-6">
       <h2 className="reveal demo-title">
-        WATCH THE ENGINES <em>RUN.</em>
+        SEE HOW THE ENGINES <em>WORK.</em>
       </h2>
       <p className="reveal" style={{ color: "var(--text-dim)", maxWidth: "36rem", lineHeight: 1.7, marginBottom: "3rem" }}>
-        Two captured sessions — no slides, no mockups. Real terminals, real
-        pipelines, running end to end. Press play.
+        Two scripted walkthroughs, step by step. They are replays written for
+        this page, not screen recordings. Press play.
       </p>
 
-      {/* Capture 01 — D-RAG */}
+      {/* Walkthrough 01 — D-RAG */}
       <p className="reveal capture-cap">D-RAG: a question about a PDF, the retrieval, then an answer with citations.</p>
       <div className="screen" style={{ marginBottom: "3.5rem" }}>
         <DemoPlayer variant="d-rag" />
       </div>
 
-      {/* Capture 02 — DeadCrypt */}
+      {/* Walkthrough 02 — DeadCrypt */}
       <p className="reveal capture-cap">DeadCrypt: a file becomes lossless static video, then comes back byte for byte.</p>
       <div className="screen">
         <DemoPlayer variant="deadcrypt" />

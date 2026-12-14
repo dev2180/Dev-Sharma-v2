@@ -15,7 +15,7 @@ const mono = JetBrains_Mono({ weight: "400", subsets: ["latin"], variable: "--fo
 
 const TITLE = "Dev Sharma: GenAI Engineer and Projects";
 const DESCRIPTION =
-  "GenAI engineer building agentic pipelines, RAG systems, MCP servers and apps. See the projects, live demos and source code.";
+  "GenAI engineer building agentic pipelines, RAG systems, MCP servers and apps. See the projects, demos and source code.";
 const OG_IMAGES = [{ url: `${SITE_URL}/og.png`, width: 1200, height: 630, alt: "Dev Sharma, GenAI Engineer" }];
 
 export const metadata: Metadata = {
