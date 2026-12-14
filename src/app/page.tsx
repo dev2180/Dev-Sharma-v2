@@ -1,35 +1,38 @@
-import Link from "next/link";
 import {
-  ArrowUpRight, GithubLogo, LinkedinLogo,
+  GithubLogo, LinkedinLogo,
   Envelope,
 } from "@/components/ClientIcons";
 import { Nav } from "@/components/Nav";
-import { ShaderCanvas } from "@/components/ShaderCanvas";
-import { TiltCard } from "@/components/TiltCard";
-import { Typewriter } from "@/components/Typewriter";
+import { Scenes } from "@/components/Scenes";
+import { LightField } from "@/components/LightField";
+import { Cinema } from "@/components/Cinema";
+import { TitleSequence } from "@/components/TitleSequence";
+import { CopyEmail } from "@/components/CopyEmail";
+import { JsonLd } from "@/components/JsonLd";
 import { DemoPlayer } from "@/components/DemoPlayer";
 import { DOSSIERS } from "@/lib/projects";
+import { AUTHOR, SITE_URL } from "@/lib/site";
 
 // ─── DATA ────────────────────────────────────────────────────────────────────
 
-const SKILLS_ROW1 = Array(4).fill(["Python","LangGraph","FastAPI","QdrantDB","Redis","Ollama"]).flat();
-const SKILLS_ROW2 = Array(4).fill(["RAG Systems","Prompt Engineering","ComfyUI","Hugging Face","FFmpeg","NumPy"]).flat();
-
-const PLAYER_STATS = [
-  { label: "RAG SYSTEMS", value: 92 },
-  { label: "AGENTIC PIPELINES", value: 88 },
-  { label: "PROMPT ENGINEERING", value: 90 },
-  { label: "BACKEND INFRA", value: 78 },
-];
-
-const ACHIEVEMENTS = [
-  { value: "−70%", label: "INFERENCE COST", sub: "prompt engineering + token budgeting" },
-  { value: "−50%", label: "PIPELINE LATENCY", sub: "production GenAI optimization" },
-  { value: "+40%", label: "RETRIEVAL COVERAGE", sub: "hybrid RRF + reranking" },
-  { value: "−60%", label: "DEBUG TIME", sub: "modular LangGraph rebuild" },
-];
+const SKILLS_ROW1 = ["Python", "LangGraph", "FastAPI", "QdrantDB", "Redis", "Ollama", "Kotlin", "TypeScript"];
+const SKILLS_ROW2 = ["RAG Systems", "Prompt Engineering", "MCP Servers", "ComfyUI", "Hugging Face", "FFmpeg", ".NET", "Android"];
 
 const CAREER_LOG = [
+  {
+    role: "Independent GenAI Builder",
+    company: "Self-directed",
+    period: "JUL 2026 — PRESENT",
+    status: "ACTIVE",
+    bullets: [
+      "Cover Letter AI — co-built a FastAPI and Supabase writing product that has paying users.",
+      "Edit-War Detective — tool-calling agent for the 100xEngineers hackathon, cutting 1.19M tokens of history to 61.",
+      "Research Pulse — daily AI research digest, automated end to end on GitHub Actions and Pages.",
+      "Vedic MCP — MCP server released as a Python library on PyPI, about 50 tools and 350 tests.",
+      "Eye Break — Windows eye-rest app in C# and WPF, published on the Microsoft Store.",
+    ],
+    tags: ["Agents","MCP","Python",".NET"],
+  },
   {
     role: "GenAI Engineer Intern",
     company: "Astroraaga",
@@ -74,126 +77,67 @@ const TRANSMISSIONS = [
 ];
 
 const LINKEDIN = "https://www.linkedin.com/in/dev-sharma-a33214256/";
-const SHADERS: Record<string, "liquid" | "digital" | "stealth" | "neural"> = {
-  "d-rag": "liquid",
-  "deadcrypt": "digital",
-};
-
 // ─── SECTIONS ────────────────────────────────────────────────────────────────
 
+const HEADLINE = [["I", "build"], ["systems"], ["that", "think."]];
+// a leading * marks a figure to be lit in the accent colour
+const CLAIM = "I cut a production pipeline\u2019s cost by *70% and its latency by *50%. Rebuilt it so debugging takes *60% less time. Built retrieval that finds *40% more of what matters.";
+
 function Hero() {
+  let word = 0;
   return (
-    <section id="about" className="relative w-full max-w-7xl mx-auto px-6" style={{ minHeight: "100vh", display: "flex", alignItems: "center", paddingTop: "7rem", paddingBottom: "4rem" }}>
-      <div className="grid grid-cols-12 gap-8 w-full items-center">
-        {/* left: headline */}
-        <div className="col-span-12 md:col-span-8">
-          <p className="hud-label hero-sub" style={{ marginBottom: "1.6rem" }}>PLAYER ONE // GENAI ENGINEER</p>
-          <h1 className="font-display" style={{ fontSize: "var(--text-hero)", fontWeight: 900, lineHeight: 1.04, marginBottom: "1.4rem" }}>
-            <span className="hero-word block" style={{ color: "var(--text)" }}>I BUILD SYSTEMS</span>
-            <span className="hero-word block">
-              <span style={{ color: "var(--text)" }}>THAT </span>
-              <span className="neon glitch" data-text="THINK.">THINK.</span>
+    <section id="about" className="hero">
+      <LightField />
+      <div className="hero-copy">
+        <p className="hero-kicker rise" style={{ animationDelay: "calc(var(--intro) + 0.05s)" }}>Dev Sharma, GenAI engineer</p>
+        <h1 className="hero-title">
+          {HEADLINE.map((line, l) => (
+            <span key={l} className="mask">
+              {line.map((w) => (
+                <span key={w} className={`hero-word ${w === "think." ? "hero-ember" : ""}`} style={{ animationDelay: `calc(var(--intro) + ${word++ * 0.09}s)` }}>{w} </span>
+              ))}
             </span>
-          </h1>
-          <p className="hero-sub" style={{ color: "var(--text-dim)", fontSize: "1.05rem", maxWidth: "34rem", lineHeight: 1.7, marginBottom: "0.9rem" }}>
-            Agentic pipelines, RAG systems and production GenAI workflows —
-            built to run <strong style={{ color: "var(--primary)" }}>in production</strong>, not just in notebooks.
-          </p>
-          <div className="hero-sub" style={{ minHeight: "1.7rem", marginBottom: "2.6rem" }}>
-            <Typewriter />
-          </div>
-          <div className="hero-ctas flex flex-wrap gap-4">
-            <a href="#missions" className="btn-grid">▸ VIEW MISSIONS</a>
-            <a href="#demo" className="btn-grid-ghost">WATCH DEMO</a>
-            <a href="https://github.com/dev2180" target="_blank" rel="noopener noreferrer" className="btn-grid-dim">
-              GITHUB <ArrowUpRight size={12} weight="bold" />
-            </a>
-          </div>
-        </div>
-
-        {/* right: player card */}
-        <div className="col-span-12 md:col-span-4 hero-sub">
-          <div className="hud-panel hud-corners p-6" style={{ position: "relative" }}>
-            <span className="hud-c" />
-            <div className="flex items-center justify-between" style={{ marginBottom: "1.3rem" }}>
-              <span className="font-mono" style={{ fontSize: "0.62rem", letterSpacing: "0.3em", color: "var(--text-mute)" }}>PLAYER STATS</span>
-              <span className="font-mono" style={{ fontSize: "0.62rem", letterSpacing: "0.2em", color: "var(--green)" }}>● ONLINE</span>
-            </div>
-            <div className="flex items-center gap-4" style={{ marginBottom: "1.5rem" }}>
-              <div className="flex items-center justify-center font-display neon" style={{ width: 54, height: 54, border: "1px solid rgba(255,115,32,0.5)", fontSize: "1.3rem", fontWeight: 800 }}>
-                DS
-              </div>
-              <div>
-                <p className="font-display" style={{ fontSize: "0.95rem", fontWeight: 700, letterSpacing: "0.08em" }}>DEV SHARMA</p>
-                <p className="font-mono" style={{ fontSize: "0.6rem", letterSpacing: "0.24em", color: "var(--cyan)" }}>CLASS: GENAI ENGINEER</p>
-              </div>
-            </div>
-            {PLAYER_STATS.map((s) => (
-              <div key={s.label} style={{ marginBottom: "0.9rem" }}>
-                <div className="flex justify-between font-mono" style={{ fontSize: "0.58rem", letterSpacing: "0.22em", color: "var(--text-dim)", marginBottom: 5 }}>
-                  <span>{s.label}</span>
-                  <span style={{ color: "var(--primary)" }}>{s.value}</span>
-                </div>
-                <div className="stat-bar-track">
-                  <div className="stat-bar-fill stat-anim" data-value={s.value} />
-                </div>
-              </div>
-            ))}
-            <div className="flex justify-between font-mono" style={{ fontSize: "0.58rem", letterSpacing: "0.22em", color: "var(--text-mute)", marginTop: "1.2rem", paddingTop: "1rem", borderTop: "1px solid var(--line-dim)" }}>
-              <span>LVL 21</span>
-              <span>XP: SHIPPING WEEKLY</span>
-            </div>
+          ))}
+        </h1>
+        <div className="hero-foot rise" style={{ animationDelay: "calc(var(--intro) + 0.55s)" }}>
+          <p>Agentic pipelines, RAG systems and production GenAI workflows, built to run in production and not just in notebooks.</p>
+          <div className="hero-ctas">
+            <a href="#missions" className="btn-grid">View projects</a>
+            <a href="#demo" className="btn-grid-ghost">Watch demo</a>
           </div>
         </div>
       </div>
-
-      {/* scroll hint */}
-      <div className="absolute font-mono" style={{ bottom: "1.8rem", left: "50%", transform: "translateX(-50%)", fontSize: "0.58rem", letterSpacing: "0.4em", color: "var(--text-mute)" }}>
-        ▼ SCROLL TO DESCEND
-      </div>
+      <span className="hero-cue" aria-hidden="true" />
     </section>
   );
 }
 
-function Achievements() {
+function Claim() {
   return (
-    <section className="w-full max-w-7xl mx-auto px-6" style={{ paddingBottom: "5rem" }}>
-      <div className="reveal grid grid-cols-12" style={{ border: "1px solid var(--line)", background: "var(--bg-panel)" }}>
-        {ACHIEVEMENTS.map((a, i) => (
-          <div key={a.label} className="col-span-12 md:col-span-3 p-6" style={{ borderRight: i < 3 ? "1px solid var(--line-dim)" : "none" }}>
-            <p className="font-display neon" style={{ fontSize: "clamp(1.6rem, 2.4vw, 2.2rem)", fontWeight: 800 }}>{a.value}</p>
-            <p className="font-display" style={{ fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.14em", marginTop: 6 }}>{a.label}</p>
-            <p className="font-mono" style={{ fontSize: "0.6rem", color: "var(--text-mute)", letterSpacing: "0.08em", marginTop: 4, textTransform: "uppercase" }}>{a.sub}</p>
-          </div>
+    <section className="claim">
+      <p className="lit">
+        {CLAIM.split(" ").map((w, i) => (
+          <span key={i} className={w.startsWith("*") ? "num" : undefined}>{w.replace("*", "")} </span>
         ))}
-      </div>
+      </p>
     </section>
   );
 }
 
-function Marquee() {
+function Skills() {
   return (
-    <section className="w-full py-16" style={{ overflow: "hidden", borderTop: "1px solid var(--line-dim)", borderBottom: "1px solid var(--line-dim)", background: "rgba(4,6,10,0.5)" }}>
-      <div style={{ overflow: "hidden", marginBottom: "0.9rem" }}>
-        <div className="marquee-track-left">
-          {SKILLS_ROW1.map((s, i) => <span key={i} className="chip">{s}</span>)}
-        </div>
-      </div>
-      <div style={{ overflow: "hidden" }}>
-        <div className="marquee-track-right">
-          {SKILLS_ROW2.map((s, i) => <span key={i} className="chip">{s}</span>)}
-        </div>
-      </div>
+    <section className="skills" aria-label="Skills">
+      <p className="drift" data-dir="1">{SKILLS_ROW1.join("  /  ")}</p>
+      <p className="drift drift-outline" data-dir="-1">{SKILLS_ROW2.join("  /  ")}</p>
     </section>
   );
 }
 
 function Demo() {
   return (
-    <section id="demo" className="w-full max-w-5xl mx-auto px-6 py-32">
-      <p className="reveal hud-label" style={{ marginBottom: "1.1rem" }}>MISSION CAPTURE // LIVE FOOTAGE</p>
-      <h2 className="reveal font-display" style={{ fontSize: "var(--text-section)", fontWeight: 800, marginBottom: "0.9rem" }}>
-        WATCH THE ENGINES <span className="neon">RUN.</span>
+    <section id="demo" className="demo w-full max-w-5xl mx-auto px-6">
+      <h2 className="reveal demo-title">
+        WATCH THE ENGINES <em>RUN.</em>
       </h2>
       <p className="reveal" style={{ color: "var(--text-dim)", maxWidth: "36rem", lineHeight: 1.7, marginBottom: "3rem" }}>
         Two captured sessions — no slides, no mockups. Real terminals, real
@@ -201,18 +145,14 @@ function Demo() {
       </p>
 
       {/* Capture 01 — D-RAG */}
-      <p className="reveal font-mono" style={{ fontSize: "0.62rem", letterSpacing: "0.26em", color: "var(--cyan)", marginBottom: "0.9rem" }}>
-        ▸ CAPTURE 01 — D-RAG · grounded PDF Q&amp;A · query → retrieval → cited answer
-      </p>
-      <div className="reveal" style={{ marginBottom: "3.5rem" }}>
+      <p className="reveal capture-cap">D-RAG: a question about a PDF, the retrieval, then an answer with citations.</p>
+      <div className="screen" style={{ marginBottom: "3.5rem" }}>
         <DemoPlayer variant="d-rag" />
       </div>
 
       {/* Capture 02 — DeadCrypt */}
-      <p className="reveal font-mono" style={{ fontSize: "0.62rem", letterSpacing: "0.26em", color: "var(--cyan)", marginBottom: "0.9rem" }}>
-        ▸ CAPTURE 02 — DEADCRYPT · file → lossless TV-static video → byte-identical file
-      </p>
-      <div className="reveal">
+      <p className="reveal capture-cap">DeadCrypt: a file becomes lossless static video, then comes back byte for byte.</p>
+      <div className="screen">
         <DemoPlayer variant="deadcrypt" />
       </div>
     </section>
@@ -221,76 +161,20 @@ function Demo() {
 
 function Missions() {
   return (
-    <section id="missions" className="w-full max-w-7xl mx-auto px-6 py-32">
-      <p className="reveal hud-label" style={{ marginBottom: "1.1rem" }}>MISSION SELECT</p>
-      <h2 className="reveal font-display" style={{ fontSize: "var(--text-section)", fontWeight: 800, marginBottom: "2.5rem" }}>
-        CHOOSE YOUR <span className="neon">MISSION.</span>
-      </h2>
-
-      <div className="grid grid-cols-12 gap-5">
-        {DOSSIERS.map((d) => (
-          <div key={d.slug} className="col-span-12 md:col-span-6">
-            <TiltCard>
-              <Link href={`/projects/${d.slug}`} className="mission-card">
-                <div className="hud-panel hud-corners" style={{ position: "relative", overflow: "hidden" }}>
-                  <span className="hud-c" />
-                  <div style={{ position: "relative", height: 170, overflow: "hidden", borderBottom: "1px solid var(--line)" }}>
-                    <ShaderCanvas type={SHADERS[d.slug]} />
-                    <span className="font-mono" style={{ position: "absolute", top: 12, left: 14, fontSize: "0.6rem", letterSpacing: "0.3em", color: "var(--primary)", zIndex: 5 }}>
-                      {d.codename}
-                    </span>
-                    <span className="font-mono" style={{ position: "absolute", top: 12, right: 14, fontSize: "0.6rem", letterSpacing: "0.2em", color: "var(--green)", zIndex: 5 }}>
-                      ◉ {d.status}
-                    </span>
-                  </div>
-                  <div className="p-6">
-                    <h3 className="font-display" style={{ fontSize: "1.35rem", fontWeight: 800, letterSpacing: "0.08em", marginBottom: 4 }}>{d.title}</h3>
-                    <p className="font-mono" style={{ fontSize: "0.6rem", letterSpacing: "0.26em", color: "var(--cyan)", marginBottom: 12 }}>{d.classification}</p>
-                    <p style={{ color: "var(--text-dim)", fontSize: "0.95rem", lineHeight: 1.65, marginBottom: 18 }}>{d.tagline}</p>
-                    <div className="flex flex-wrap gap-2" style={{ marginBottom: 18 }}>
-                      {d.stack.slice(0, 4).map((s) => (
-                        <span key={s.tech} className="chip" style={{ fontSize: "0.58rem", padding: "0.3rem 0.7rem" }}>{s.tech}</span>
-                      ))}
-                    </div>
-                    <span className="font-mono flex items-center gap-2" style={{ fontSize: "0.66rem", letterSpacing: "0.28em", color: "var(--primary)" }}>
-                      OPEN DOSSIER <ArrowUpRight size={11} weight="bold" />
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            </TiltCard>
-          </div>
-        ))}
-
-        {/* side quests */}
-        <div className="col-span-12 md:col-span-6">
-          <TiltCard>
-            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="mission-card">
-              <div className="hud-panel hud-corners p-6" style={{ position: "relative" }}>
-                <span className="hud-c" />
-                <span className="font-mono" style={{ fontSize: "0.6rem", letterSpacing: "0.3em", color: "var(--cyan)" }}>SIDE QUEST</span>
-                <h3 className="font-display" style={{ fontSize: "1.1rem", fontWeight: 800, letterSpacing: "0.08em", margin: "10px 0 6px" }}>100XENGINEERS COHORT</h3>
-                <p style={{ color: "var(--text-dim)", fontSize: "0.92rem", lineHeight: 1.6 }}>
-                  ComfyUI · SDXL · FLUX · LoRA training on Hugging Face. Weekly AI engineering learnings shared publicly.
-                </p>
-              </div>
-            </a>
-          </TiltCard>
-        </div>
-        <div className="col-span-12 md:col-span-6">
-          <TiltCard>
-            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="mission-card">
-              <div className="hud-panel hud-corners p-6" style={{ position: "relative" }}>
-                <span className="hud-c" />
-                <span className="font-mono" style={{ fontSize: "0.6rem", letterSpacing: "0.3em", color: "var(--red)" }}>CLASSIFIED</span>
-                <h3 className="font-display" style={{ fontSize: "1.1rem", fontWeight: 800, letterSpacing: "0.08em", margin: "10px 0 6px" }}>NEXT MISSION — STEALTH</h3>
-                <p style={{ color: "var(--text-dim)", fontSize: "0.92rem", lineHeight: 1.6 }}>
-                  In development. Intel drops on LinkedIn → #0to100Xengineer.
-                </p>
-              </div>
-            </a>
-          </TiltCard>
-        </div>
+    <section id="missions">
+      <header className="section-head">
+        <h2 className="reveal">{DOSSIERS.length} PROJECTS, <em>BUILT END TO END.</em></h2>
+      </header>
+      <Scenes />
+      <div className="also">
+        <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="reveal">
+          <h3>100XENGINEERS COHORT</h3>
+          <p>ComfyUI, SDXL, FLUX and LoRA training on Hugging Face. Weekly AI engineering learnings shared publicly.</p>
+        </a>
+        <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="reveal">
+          <h3>NEXT ONE IS IN STEALTH</h3>
+          <p>In development. News lands on LinkedIn under #0to100Xengineer.</p>
+        </a>
       </div>
     </section>
   );
@@ -298,122 +182,67 @@ function Missions() {
 
 function CareerLog() {
   return (
-    <section id="log" className="w-full max-w-5xl mx-auto px-6 py-32">
-      <p className="reveal hud-label" style={{ marginBottom: "1.1rem" }}>CAREER LOG</p>
-      <h2 className="reveal font-display" style={{ fontSize: "var(--text-section)", fontWeight: 800, marginBottom: "2.5rem" }}>
-        WHERE I&apos;VE <span className="neon">DEPLOYED.</span>
-      </h2>
-
-      <div className="flex flex-col gap-5">
-        {CAREER_LOG.map((e, i) => (
-          <details key={i} className="log-entry reveal" open={i === 0}>
-            <summary className="flex items-center justify-between p-6" style={{ cursor: "none", listStyle: "none" }}>
-              <div className="flex items-center gap-5">
-                <span className="font-mono" style={{ fontSize: "0.62rem", color: "var(--text-mute)" }}>{String(i + 1).padStart(2, "0")}</span>
-                <div>
-                  <p className="font-display" style={{ fontSize: "1.05rem", fontWeight: 700, letterSpacing: "0.06em" }}>{e.role}</p>
-                  <p className="font-mono" style={{ fontSize: "0.62rem", letterSpacing: "0.18em", color: "var(--text-dim)", marginTop: 3 }}>
-                    {e.company} · {e.period}
-                  </p>
-                </div>
-              </div>
-              <span className="font-mono" style={{ fontSize: "0.6rem", letterSpacing: "0.22em", color: e.status === "ACTIVE" ? "var(--green)" : "var(--text-mute)" }}>
-                ◉ {e.status}
-              </span>
-            </summary>
-            <div className="p-6" style={{ paddingTop: 0 }}>
-              <ul style={{ listStyle: "none", marginBottom: "1.1rem" }}>
-                {e.bullets.map((b, j) => (
-                  <li key={j} className="flex gap-3" style={{ color: "var(--text-dim)", fontSize: "0.95rem", lineHeight: 1.7, marginBottom: 6 }}>
-                    <span style={{ color: "var(--primary)" }}>▸</span>{b}
-                  </li>
-                ))}
-              </ul>
-              <div className="flex flex-wrap gap-2">
-                {e.tags.map((t) => <span key={t} className="chip" style={{ fontSize: "0.58rem", padding: "0.3rem 0.7rem" }}>{t}</span>)}
-              </div>
-            </div>
-          </details>
+    <section id="log">
+      <header className="section-head">
+        <h2 className="reveal">WHERE I&apos;VE <em>SHIPPED.</em></h2>
+      </header>
+      <ol className="timeline">
+        <i className="timeline-beam" aria-hidden="true" />
+        {CAREER_LOG.map((e) => (
+          <li key={e.company} className="reveal">
+            <p className={`when ${e.status === "ACTIVE" ? "is-now" : ""}`}>{e.period.toLowerCase()}</p>
+            <h3>{e.role}</h3>
+            <p className="where">{e.company}</p>
+            <ul>{e.bullets.map((b) => <li key={b}>{b}</li>)}</ul>
+          </li>
         ))}
-      </div>
+      </ol>
     </section>
   );
 }
 
 function Transmissions() {
   return (
-    <section className="w-full max-w-5xl mx-auto px-6 py-32">
-      <p className="reveal hud-label" style={{ marginBottom: "1.1rem" }}>OUTBOUND TRANSMISSIONS</p>
-      <h2 className="reveal font-display" style={{ fontSize: "var(--text-section)", fontWeight: 800, marginBottom: "0.9rem" }}>
-        WHAT I BROADCAST.<br />
-        <span className="neon">REAL NUMBERS.</span> REAL BUILDS.
-      </h2>
-      <p className="reveal" style={{ color: "var(--text-dim)", marginBottom: "2.5rem", maxWidth: "36rem", lineHeight: 1.7 }}>
-        Weekly AI engineering learnings on LinkedIn — every post backed by something
-        actually shipped that week.
-      </p>
-
-      {/* stat strip — benchmark style */}
-      <div className="reveal bench-strip">
-        <div className="bench-strip-cell"><p className="v">208</p><p className="l">PEAK REACTIONS</p></div>
-        <div className="bench-strip-cell"><p className="v">526</p><p className="l">TOTAL REACTIONS</p></div>
-        <div className="bench-strip-cell"><p className="v">71</p><p className="l">COMMENTS</p></div>
-        <div className="bench-strip-cell"><p className="v">1×</p><p className="l">WEEKLY DROPS</p></div>
-      </div>
-
-      {/* row table — highlighted hot row, big number column */}
-      <div className="reveal bench-table">
-        {TRANSMISSIONS.map((p, i) => (
-          <a
-            key={i}
-            href={LINKEDIN}
-            target="_blank" rel="noopener noreferrer"
-            className={`bench-row ${p.likes === "208" ? "hot" : ""}`}
-          >
-            <div className="cell-label">
-              <span className="cell-icon">{["◈", "▲", "✦"][i % 3]}</span>
-              <div>
-                <p className="font-mono" style={{ fontSize: "0.56rem", letterSpacing: "0.22em", color: "var(--cyan)" }}>TX-{String(i + 1).padStart(3, "0")}</p>
-                <p className="font-display" style={{ fontSize: "0.74rem", fontWeight: 700, letterSpacing: "0.08em", marginTop: 3, textTransform: "uppercase" }}>{p.tag}</p>
-              </div>
-            </div>
-            <div className="cell-body">{p.excerpt}</div>
-            <div className="cell-num">{p.likes}</div>
-          </a>
-        ))}
-      </div>
-
-      {/* centered CTA + mono sublinks — benchmark style */}
-      <div className="reveal bench-footer">
-        <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="btn-grid">
-          FOLLOW THE BROADCAST →
+    <section className="posts">
+      <header className="section-head">
+        <h2 className="reveal">WHAT I <em>BROADCAST.</em></h2>
+        <p className="reveal">Weekly AI engineering notes on LinkedIn, each backed by something shipped that week.</p>
+      </header>
+      {TRANSMISSIONS.map((p) => (
+        <a key={p.tag} href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="post reveal">
+          <span className="post-tag">{p.tag.toLowerCase()}</span>
+          <span className="post-text">{p.excerpt}</span>
+          <span className="post-likes">{p.likes}<small>reactions</small></span>
         </a>
-        <p className="bench-footer-links">#0TO100XENGINEER · WEEKLY DROPS · LINKEDIN</p>
-      </div>
+      ))}
     </section>
   );
 }
 
 function Comms() {
   return (
-    <footer id="comms" className="w-full max-w-5xl mx-auto px-6 py-32 text-center">
-      <p className="reveal hud-label mx-auto" style={{ marginBottom: "1.1rem", justifyContent: "center" }}>OPEN CHANNEL</p>
-      <h2 className="reveal font-display" style={{ fontSize: "var(--text-section)", fontWeight: 800, marginBottom: "2.5rem" }}>
-        LET&apos;S BUILD SOMETHING<br /><span className="neon">THAT THINKS.</span>
+    <footer id="comms" className="finale text-center">
+      <div className="horizon" aria-hidden="true" />
+      <h2 className="finale-title">
+        <span className="mask"><span className="finale-line">Let&apos;s build something </span></span>
+        <span className="mask"><span className="finale-line"><em>that thinks.</em></span></span>
       </h2>
       <div className="reveal flex flex-wrap gap-4 justify-center" style={{ marginBottom: "4rem" }}>
         <a href="mailto:dev.sra2180@gmail.com" className="btn-grid">
-          <Envelope size={14} weight="bold" /> TRANSMIT MESSAGE
+          <Envelope size={14} weight="bold" /> Send a message
         </a>
         <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="btn-grid-ghost">
-          <LinkedinLogo size={14} weight="fill" /> LINKEDIN
+          <LinkedinLogo size={14} weight="fill" /> LinkedIn
         </a>
         <a href="https://github.com/dev2180" target="_blank" rel="noopener noreferrer" className="btn-grid-dim">
-          <GithubLogo size={14} weight="fill" /> GITHUB
+          <GithubLogo size={14} weight="fill" /> GitHub
         </a>
       </div>
-      <p className="font-mono" style={{ fontSize: "0.6rem", letterSpacing: "0.24em", color: "var(--text-mute)" }}>
-        © 2026 DEV SHARMA · GRID OS · NEXT.JS + GSAP + WEB AUDIO
+      <div className="reveal" style={{ marginBottom: "3rem" }}>
+        <CopyEmail />
+      </div>
+      <p className="font-mono" style={{ fontSize: "0.75rem", letterSpacing: "0.18em", color: "var(--text-mute)" }}>
+        © 2026 DEV SHARMA
       </p>
     </footer>
   );
@@ -423,11 +252,21 @@ function Comms() {
 
 export default function Home() {
   return (
-    <main className="overflow-x-hidden w-full">
+    <main className="w-full home">
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@graph": [
+          { "@type": "Person", "@id": `${SITE_URL}/#person`, name: AUTHOR.name, url: `${SITE_URL}/`, jobTitle: "GenAI Engineer", sameAs: [AUTHOR.github, AUTHOR.linkedin] },
+          { "@type": "WebSite", url: `${SITE_URL}/`, name: "Dev Sharma — Portfolio", author: { "@id": `${SITE_URL}/#person` } },
+          { "@type": "ItemList", name: "Projects", itemListElement: DOSSIERS.map((d, i) => ({ "@type": "ListItem", position: i + 1, name: d.title, url: `${SITE_URL}/projects/${d.slug}` })) },
+        ],
+      }} />
+      <TitleSequence />
       <Nav />
+      <Cinema />
       <Hero />
-      <Achievements />
-      <Marquee />
+      <Claim />
+      <Skills />
       <Missions />
       <Demo />
       <CareerLog />

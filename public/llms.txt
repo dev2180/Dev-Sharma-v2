@@ -1,0 +1,19 @@
+# Dev Sharma
+
+> GenAI engineer building agentic pipelines, RAG systems and tools around them.
+
+## Projects
+
+- [COVER LETTER AI](https://dev2180.github.io/Dev-Sharma-v2/projects/cover-letter-ai): Cover letters in your own voice. A live product with paying users.
+- [D-RAG](https://dev2180.github.io/Dev-Sharma-v2/projects/d-rag): Ask questions about your PDFs. Get answers grounded in them.
+- [EYE BREAK](https://dev2180.github.io/Dev-Sharma-v2/projects/eye-break): A 20-20-20 break that drops you past a black hole. On the Microsoft Store: https://apps.microsoft.com/detail/9NDBNVH4FW59
+- [RESEARCH PULSE](https://dev2180.github.io/Dev-Sharma-v2/projects/daily-research-paper): The day's AI/ML research, ranked and summarised while you sleep.
+- [EDIT-WAR DETECTIVE](https://dev2180.github.io/Dev-Sharma-v2/projects/edit-war-detective): Investigates Wikipedia edit wars on a tiny token budget.
+- [VEDIC MCP](https://dev2180.github.io/Dev-Sharma-v2/projects/vedic-mcp): Gives Claude and ChatGPT the maths and charts of Vedic astrology. On PyPI: https://pypi.org/project/vedic-mcp/
+- [ROOMSCAN PRO](https://dev2180.github.io/Dev-Sharma-v2/projects/roomscan-pro): Room scans and 3D models for field technicians.
+- [DEADCRYPT](https://dev2180.github.io/Dev-Sharma-v2/projects/deadcrypt): Any file, hidden in plain sight as TV static.
+
+## Elsewhere
+
+- [GitHub](https://github.com/dev2180)
+- [LinkedIn](https://www.linkedin.com/in/dev-sharma-a33214256/)

@@ -169,8 +169,8 @@ export function DemoPlayer({ variant = "d-rag" }: { variant?: "d-rag" | "deadcry
             >
               <svg width="22" height="22" viewBox="0 0 24 24" fill="var(--primary)"><polygon points="6 3 21 12 6 21 6 3" /></svg>
             </button>
-            <p className="font-mono" style={{ fontSize: "0.6rem", letterSpacing: "0.32em", color: "var(--text-mute)", marginTop: 16 }}>
-              PLAY MISSION CAPTURE
+            <p className="font-mono" style={{ fontSize: "0.75rem", letterSpacing: "0.18em", color: "var(--text-mute)", marginTop: 16 }}>
+              Play the recording
             </p>
           </div>
         )}
@@ -212,7 +212,7 @@ export function DemoPlayer({ variant = "d-rag" }: { variant?: "d-rag" | "deadcry
           </div>
         </div>
 
-        <span className="font-mono" style={{ fontSize: "0.62rem", color: "var(--text-mute)", letterSpacing: "0.1em" }}>
+        <span className="font-mono" style={{ fontSize: "0.75rem", color: "var(--text-mute)", letterSpacing: "0.1em" }}>
           {fmt(time)} / {fmt(DURATION)}
         </span>
       </div>

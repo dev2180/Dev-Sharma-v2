@@ -1,38 +1,34 @@
-import type { Metadata } from "next";
-import { Orbitron, Rajdhani, Share_Tech_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Big_Shoulders_Display, JetBrains_Mono, Manrope } from "next/font/google";
 import "./globals.css";
+import "./cinema.css";
 import { SmoothScroller } from "@/components/SmoothScroller";
-import { GsapController } from "@/components/GsapController";
 import { RevealController } from "@/components/RevealController";
-import { GridBackground } from "@/components/GridBackground";
-import { SpaceCursor } from "@/components/SpaceCursor";
+import { UiEffects } from "@/components/UiEffects";
+import { ORIGIN, SITE_URL } from "@/lib/site";
 import { SoundSystem } from "@/components/SoundSystem";
-import { BootLoader } from "@/components/BootLoader";
 import { asset } from "@/lib/basePath";
 
-const orbitron = Orbitron({
-  weight: ["500", "600", "700", "800", "900"],
-  subsets: ["latin"],
-  variable: "--font-display",
-});
+const display = Big_Shoulders_Display({ weight: ["700", "900"], subsets: ["latin"], variable: "--font-display" });
+const body = Manrope({ subsets: ["latin"], variable: "--font-body" });
+const mono = JetBrains_Mono({ weight: "400", subsets: ["latin"], variable: "--font-mono" });
 
-const rajdhani = Rajdhani({
-  weight: ["400", "500", "600", "700"],
-  subsets: ["latin"],
-  variable: "--font-body",
-});
-
-const shareTechMono = Share_Tech_Mono({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-mono",
-});
+const TITLE = "Dev Sharma: GenAI Engineer and Projects";
+const DESCRIPTION =
+  "GenAI engineer building agentic pipelines, RAG systems, MCP servers and apps. See the projects, live demos and source code.";
+const OG_IMAGES = [{ url: `${SITE_URL}/og.png`, width: 1200, height: 630, alt: "Dev Sharma, GenAI Engineer" }];
 
 export const metadata: Metadata = {
-  title: "Dev Sharma — GenAI Engineer",
-  description:
-    "GenAI Engineer specialising in agentic pipelines, RAG systems and LangGraph — grounded retrieval, optimized inference and production GenAI systems built to ship.",
+  metadataBase: new URL(ORIGIN),
+  title: TITLE,
+  description: DESCRIPTION,
+  authors: [{ name: "Dev Sharma", url: `${SITE_URL}/` }],
+  alternates: { canonical: `${SITE_URL}/` },
+  openGraph: { type: "website", url: `${SITE_URL}/`, siteName: "Dev Sharma", title: TITLE, description: DESCRIPTION, images: OG_IMAGES },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: OG_IMAGES },
 };
+
+export const viewport: Viewport = { themeColor: "#060507" };
 
 export default function RootLayout({
   children,
@@ -46,13 +42,10 @@ export default function RootLayout({
           name="google-site-verification"
           content="FeNCSRZOQnG4CZk6pjHUdW-NSasu1uE8BxWzt4tXr80"
         />
-        {/* Warm the DeadCrypt demo into cache during the boot screen, so the
-            project page plays instantly when opened (low-priority prefetch). */}
-        <link rel="prefetch" href={asset("/deadcrypt-demo.mp4")} as="video" />
-        <link rel="prefetch" href={asset("/deadcrypt-demo-poster.png")} as="image" />
         <script
           dangerouslySetInnerHTML={{
             __html: `
+              try { if (sessionStorage.getItem("intro")) document.documentElement.classList.add("seen-intro"); } catch (e) {}
               (function() {
               var r = sessionStorage.getItem('redirect');
               if (r) { sessionStorage.removeItem('redirect'); window.history.replaceState(null, '', r); }
@@ -82,19 +75,15 @@ export default function RootLayout({
       </head>
       <body
         suppressHydrationWarning
-        className={`${orbitron.variable} ${rajdhani.variable} ${shareTechMono.variable} font-body antialiased`}
+        className={`${display.variable} ${body.variable} ${mono.variable} font-body antialiased`}
       >
-        <SpaceCursor />
-        <BootLoader />
+        <a href="#content" className="skip-link">Skip to content</a>
+        <UiEffects />
         <SoundSystem />
-        <GridBackground />
         <SmoothScroller />
-        <GsapController />
         <RevealController />
-        {children}
-        {/* CRT atmosphere */}
-        <div className="scanlines" />
-        <div className="crt-vignette" />
+        <div id="content">{children}</div>
+        <div className="grain" aria-hidden="true" />
       </body>
     </html>
   );

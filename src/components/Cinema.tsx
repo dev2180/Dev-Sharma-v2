@@ -1,0 +1,98 @@
+"use client";
+
+import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+/**
+ * Scroll choreography. Everything is scrubbed from a fully visible resting state,
+ * so without JavaScript (or with reduced motion) the page simply reads normally.
+ */
+export function Cinema() {
+  const pathname = usePathname();
+
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+    const mm = gsap.matchMedia();
+    const q = (s: string) => gsap.utils.toArray<HTMLElement>(s);
+    const scrub = (trigger: Element, start: string, end: string) => ({ trigger, start, end, scrub: 0.6 });
+
+    const raf = requestAnimationFrame(() => {
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        // The camera pulls away from the hero.
+        q(".hero").forEach((hero) => {
+          gsap.timeline({ scrollTrigger: scrub(hero, "top top", "bottom top") })
+            .to(".hero-copy", { yPercent: -18, opacity: 0, ease: "none" }, 0)
+            .to(".hero .light-field", { scale: 1.25, ease: "none" }, 0);
+        });
+
+        // The claim lights up word by word.
+        q(".lit").forEach((p) => {
+          gsap.fromTo(p.querySelectorAll("span"), { opacity: 0.14 },
+            { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: scrub(p, "top 82%", "bottom 48%") });
+        });
+
+        // Each project frame opens like a shutter while its picture settles.
+        q(".scene").forEach((scene) => {
+          gsap.fromTo(scene.querySelector(".scene-frame"), { clipPath: "inset(18% 14% 18% 14%)" },
+            { clipPath: "inset(0% 0% 0% 0%)", ease: "none", scrollTrigger: scrub(scene, "top 85%", "top 12%") });
+          gsap.fromTo(scene.querySelector(".scene-media"), { scale: 1.35 },
+            { scale: 1, ease: "none", scrollTrigger: scrub(scene, "top bottom", "top top") });
+          gsap.from(scene.querySelectorAll(".scene-line"), {
+            yPercent: 110, opacity: 0, duration: 1.1, stagger: 0.07, ease: "expo.out",
+            scrollTrigger: { trigger: scene, start: "top 55%", toggleActions: "play none none reverse" },
+          });
+        });
+
+        q(".drift").forEach((row) => {
+          const right = row.dataset.dir === "1";
+          gsap.fromTo(row, { xPercent: right ? -28 : 0 },
+            { xPercent: right ? 0 : -28, ease: "none", scrollTrigger: scrub(row, "top bottom", "bottom top") });
+        });
+
+        q(".timeline").forEach((tl) => {
+          gsap.fromTo(tl.querySelector(".timeline-beam"), { scaleY: 0 },
+            { scaleY: 1, ease: "none", scrollTrigger: scrub(tl, "top 70%", "bottom 60%") });
+        });
+
+        q(".screen").forEach((el) => {
+          gsap.fromTo(el, { scale: 0.82, rotateX: 14, transformPerspective: 1200 },
+            { scale: 1, rotateX: 0, ease: "none", scrollTrigger: scrub(el, "top bottom", "top 30%") });
+        });
+
+        q(".finale").forEach((f) => {
+          gsap.from(f.querySelectorAll(".finale-line"), {
+            yPercent: 100, duration: 1.3, stagger: 0.12, ease: "expo.out",
+            scrollTrigger: { trigger: f, start: "top 60%" },
+          });
+          gsap.fromTo(f.querySelector(".horizon"), { scale: 0.4, opacity: 0 },
+            { scale: 1, opacity: 1, ease: "none", scrollTrigger: scrub(f, "top bottom", "bottom bottom") });
+        });
+      });
+
+      // The outgoing scene sinks into the dark while the next one covers it.
+      mm.add("(prefers-reduced-motion: no-preference) and (min-width: 901px) and (min-height: 621px)", () => {
+        const scenes = q(".scene");
+        scenes.slice(0, -1).forEach((scene, i) => {
+          gsap.to(scene.querySelector(".scene-inner"), {
+            scale: 0.9, opacity: 0.15, ease: "none",
+            scrollTrigger: scrub(scenes[i + 1], "top bottom", "top top"),
+          });
+        });
+      });
+      ScrollTrigger.refresh();
+    });
+
+    const refresh = () => ScrollTrigger.refresh();
+    document.fonts?.ready.then(refresh);
+    window.addEventListener("load", refresh);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("load", refresh);
+      mm.revert();
+    };
+  }, [pathname]);
+
+  return null;
+}

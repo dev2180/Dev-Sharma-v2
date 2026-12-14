@@ -309,51 +309,29 @@ class GridAudio {
 export function SoundSystem() {
   const audioRef = useRef<GridAudio | null>(null);
   const [musicOn, setMusicOn] = useState(false);
-  const [entered, setEntered] = useState(false);
+
+  const enabledRef = useRef(false);
 
   useEffect(() => {
-    const ensure = () => {
-      if (!audioRef.current) audioRef.current = new GridAudio();
-      return audioRef.current;
+    // Nothing is created or played until the visitor turns sound on.
+    const play = (name: SfxName) => {
+      if (enabledRef.current) audioRef.current?.play(name);
     };
-
-    // custom event channel for any component
-    const onSfx = (e: Event) => {
-      ensure().play((e as CustomEvent).detail as SfxName);
-    };
-    window.addEventListener("sfx", onSfx);
-
-    // experience start → boot sound + soundtrack
-    const onEnter = () => {
-      const a = ensure();
-      a.play("confirm");
-      a.startMusic();
-      setMusicOn(true);
-      setEntered(true);
-    };
-    window.addEventListener("grid-enter", onEnter);
-
-    // global UI sounds via event delegation
+    const onSfx = (e: Event) => play((e as CustomEvent).detail as SfxName);
     const onPointerDown = (e: PointerEvent) => {
-      const el = (e.target as HTMLElement).closest("a, button, [role='button'], details summary");
-      if (el) ensure().play("click");
+      if ((e.target as HTMLElement).closest("a, button, [role='button'], summary")) play("click");
     };
     const onMouseOver = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
-      // GTA-style menu scrub tick on header items, soft blip elsewhere
-      if (target.closest(".nav-link-grid, .navbar-grid a, .navbar-grid button")) {
-        ensure().play("menu");
-        return;
-      }
-      const el = target.closest("a, button, [role='button'], details summary");
-      if (el) ensure().play("hover");
+      if (target.closest(".navbar-grid a, .navbar-grid button")) play("menu");
+      else if (target.closest("a, button, [role='button'], summary")) play("hover");
     };
+    window.addEventListener("sfx", onSfx);
     window.addEventListener("pointerdown", onPointerDown, true);
     window.addEventListener("mouseover", onMouseOver, true);
 
     return () => {
       window.removeEventListener("sfx", onSfx);
-      window.removeEventListener("grid-enter", onEnter);
       window.removeEventListener("pointerdown", onPointerDown, true);
       window.removeEventListener("mouseover", onMouseOver, true);
       audioRef.current?.stopMusic();
@@ -363,27 +341,20 @@ export function SoundSystem() {
   }, []);
 
   const toggleMusic = () => {
-    const a = audioRef.current;
-    if (!a) return;
-    if (musicOn) { a.stopMusic(); setMusicOn(false); }
-    else { a.startMusic(); setMusicOn(true); }
+    const a = (audioRef.current ??= new GridAudio());
+    enabledRef.current = !musicOn;
+    if (musicOn) a.stopMusic();
+    else a.startMusic();
+    setMusicOn(!musicOn);
   };
-
-  if (!entered) return null;
 
   return (
     <button
       onClick={toggleMusic}
-      aria-label={musicOn ? "Mute soundtrack" : "Play soundtrack"}
-      className="fixed bottom-6 right-6 z-50 flex items-center justify-center"
-      style={{
-        width: 46,
-        height: 46,
-        background: "rgba(8,12,18,0.85)",
-        border: "1px solid rgba(255,115,32,0.4)",
-        clipPath: "polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)",
-        backdropFilter: "blur(10px)",
-      }}
+      type="button"
+      aria-label={musicOn ? "Turn sound off" : "Turn sound on"}
+      title={musicOn ? "Turn sound off" : "Turn sound on"}
+      className="sound-toggle flex items-center justify-center"
     >
       {musicOn ? (
         <span className="flex items-end" style={{ gap: 3, height: 16 }}>
