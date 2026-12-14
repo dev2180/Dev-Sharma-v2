@@ -28,7 +28,7 @@ em { font-style: normal; color: var(--primary); }
 .mask { display: block; overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
 .neon { text-shadow: none; }
 
-.grain { position: fixed; inset: -50%; z-index: 8000; pointer-events: none; opacity: 0.09; mix-blend-mode: overlay;
+.grain { position: fixed; inset: -50%; z-index: 8000; pointer-events: none; opacity: 0.05;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   animation: grain 0.9s steps(4) infinite; }
 @keyframes grain { 25% { transform: translate(-3%, 2%); } 50% { transform: translate(2%, -3%); } 75% { transform: translate(-2%, -2%); } }
@@ -42,13 +42,15 @@ html.seen-intro .titles, .titles.is-skipped { display: none; }
 @keyframes shutter { to { transform: translateY(var(--to)); } }
 @keyframes titles-gone { to { visibility: hidden; } }
 .titles-card { position: relative; text-align: center; animation: card-out 0.35s ease 1.6s forwards; }
-@keyframes card-out { to { opacity: 0; transform: scale(1.08); filter: blur(10px); } }
+@keyframes card-out { to { opacity: 0; transform: scale(1.08); } }
 .titles-name { font-family: var(--font-display), sans-serif; font-weight: 900; font-size: clamp(3rem, 11vw, 9rem); line-height: 1; white-space: nowrap; }
 .titles-name span { display: inline-block; opacity: 0; animation: letter 0.8s var(--ease) forwards; }
-@keyframes letter { from { opacity: 0; transform: translateY(40%); filter: blur(14px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes letter { from { opacity: 0; transform: translateY(40%); } to { opacity: 1; transform: none; } }
 .titles-rule { display: block; height: 2px; background: var(--primary); margin: 0.6rem auto; width: 100%; transform: scaleX(0); animation: draw 0.9s var(--ease) 0.6s forwards; }
 @keyframes draw { to { transform: scaleX(1); } }
 .titles-sub { color: var(--text-dim); font-size: 0.95rem; opacity: 0; animation: letter 0.8s var(--ease) 0.85s forwards; }
+
+html.intro-wait .titles, html.intro-wait .titles *, html.intro-wait .hero *, html.intro-wait .grain { animation-play-state: paused !important; }
 
 /* ─── Navigation and buttons ─────────────────────────────────── */
 .navbar-grid { background: linear-gradient(rgba(6, 5, 7, 0.92), rgba(6, 5, 7, 0)); border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 1rem var(--gutter) 1.8rem; }
@@ -78,7 +80,7 @@ header .navbar-grid .nav-resume { padding: 0.5rem 1.2rem; letter-spacing: 0; }
 .hero-ember { color: var(--primary); }
 @keyframes word-up { from { transform: translateY(105%) skewY(5deg); } }
 .rise { animation: rise 1.2s var(--ease) backwards; }
-@keyframes rise { from { opacity: 0; transform: translateY(26px); filter: blur(8px); } }
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } }
 .hero-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
 .hero-foot p { max-width: 34rem; color: var(--text-dim); font-size: 1.05rem; }
 .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; }

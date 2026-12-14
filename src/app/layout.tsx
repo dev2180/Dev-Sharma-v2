@@ -45,7 +45,9 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html: `
-              try { if (sessionStorage.getItem("intro")) document.documentElement.classList.add("seen-intro"); } catch (e) {}
+              // hold the opening animation until setup work is done (TitleSequence releases it)
+              document.documentElement.classList.add("intro-wait");
+              setTimeout(function() { document.documentElement.classList.remove("intro-wait"); }, 4000);
               (function() {
               var r = sessionStorage.getItem('redirect');
               if (r) { sessionStorage.removeItem('redirect'); window.history.replaceState(null, '', r); }

@@ -69,6 +69,8 @@ export function LightField() {
     const mouse = { x: 0, y: 0 };
     let raf = 0;
     let visible = true;
+    // the titles cover the hero: one still frame is enough until they open
+    let playing = still || document.documentElement.classList.contains("seen-intro");
 
     const draw = (ms: number) => {
       mouse.x += (target.x - mouse.x) * 0.04;
@@ -78,14 +80,19 @@ export function LightField() {
       gl.uniform2f(uM, mouse.x, mouse.y);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       canvas.classList.add("is-lit");
-      if (!still && visible) raf = requestAnimationFrame(draw);
+      if (playing && !still && visible) raf = requestAnimationFrame(draw);
+    };
+    const start = () => {
+      if (playing) return;
+      playing = true;
+      raf = requestAnimationFrame(draw);
     };
     const resize = () => {
       const scale = window.innerWidth < 800 ? 0.5 : 0.65;
       canvas.width = Math.round(canvas.clientWidth * scale);
       canvas.height = Math.round(canvas.clientHeight * scale);
       gl.viewport(0, 0, canvas.width, canvas.height);
-      if (still) draw(9000);
+      if (still || !playing) draw(9000);
     };
     const onMove = (e: PointerEvent) => {
       target.x = e.clientX / window.innerWidth - 0.5;
@@ -94,15 +101,19 @@ export function LightField() {
     const io = new IntersectionObserver(([e]) => {
       const was = visible;
       visible = e.isIntersecting;
-      if (visible && !was && !still) raf = requestAnimationFrame(draw);
+      if (visible && !was && playing && !still) raf = requestAnimationFrame(draw);
     });
 
     resize();
     io.observe(canvas);
     window.addEventListener("resize", resize);
     window.addEventListener("pointermove", onMove, { passive: true });
-    if (!still) raf = requestAnimationFrame(draw);
+    if (playing && !still) raf = requestAnimationFrame(draw);
+    window.addEventListener("intro:done", start);
+    const fallback = window.setTimeout(start, 4500);
     return () => {
+      window.removeEventListener("intro:done", start);
+      window.clearTimeout(fallback);
       cancelAnimationFrame(raf);
       io.disconnect();
       window.removeEventListener("resize", resize);
