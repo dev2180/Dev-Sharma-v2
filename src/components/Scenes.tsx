@@ -38,7 +38,7 @@ export function Scenes() {
                   {d.stack.slice(0, 3).map((t) => <li key={t.tech} className="scene-line">{t.tech}</li>)}
                 </ul>
                 <div className="scene-actions scene-line">
-                  <Link href={`/projects/${d.slug}`} className="btn-grid">View project</Link>
+                  <Link href={`/projects/${d.slug}`} className="btn-grid" aria-label={`View project: ${d.title}`}>View project</Link>
                   {d.link && (
                     <a href={d.link.href} target="_blank" rel="noopener noreferrer" className="scene-ext">
                       {human(d.link.label)} <ArrowUpRight size={13} weight="bold" />
@@ -50,7 +50,7 @@ export function Scenes() {
                 <div className="scene-media">
                   {s ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={s.src} alt={s.alt} loading="lazy" decoding="async" width={1600} height={1000} />
+                    <img src={s.src} alt={s.alt} loading={i === 0 ? "eager" : "lazy"} decoding="async" width={1600} height={1000} />
                   ) : (
                     <ProjectArt slug={d.slug} height={420} />
                   )}

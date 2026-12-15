@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const title = `${name}: ${kind} | Dev Sharma`;
   const url = `${SITE_URL}/projects/${d.slug}`;
   const full = `${d.tagline} ${d.description}`;
-  const description = full.length <= 135 ? full : `${full.slice(0, full.lastIndexOf(" ", 132))}…`;
+  const description = full.length <= 125 ? full : `${full.slice(0, full.lastIndexOf(" ", 122))}…`;
   const images = [{ url: `${SITE_URL}/og.png`, width: 1200, height: 630 }];
   return {
     title,
@@ -48,18 +48,19 @@ export default async function DossierPage({ params }: { params: Promise<{ slug: 
   const url = `${SITE_URL}/projects/${d.slug}`;
 
   return (
-    <main data-page="project" className="overflow-x-hidden w-full">
+    <>
+      <Nav />
+      <main data-page="project" className="overflow-x-hidden w-full">
       <JsonLd data={{
         "@context": "https://schema.org",
         "@graph": [
-          { "@type": "SoftwareSourceCode", name: d.title, description: d.description, url, ...(d.repo ? { codeRepository: d.repo } : {}), author: { "@type": "Person", name: AUTHOR.name, url: `${SITE_URL}/` } },
+          { "@type": "SoftwareSourceCode", name: d.title, description: d.description, url, ...(d.repo ? { codeRepository: d.repo } : {}), author: { "@type": "Person", "@id": `${SITE_URL}/#person`, name: AUTHOR.name, url: `${SITE_URL}/` } },
           { "@type": "BreadcrumbList", itemListElement: [
             { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
             { "@type": "ListItem", position: 2, name: d.title, item: url },
           ] },
         ],
       }} />
-      <Nav />
 
       {/* ── DOSSIER HERO ─────────────────────────────────────── */}
       <section className="w-full max-w-7xl mx-auto px-6" style={{ paddingTop: "8rem", paddingBottom: "4rem" }}>
@@ -74,7 +75,7 @@ export default async function DossierPage({ params }: { params: Promise<{ slug: 
           <div className="dossier-banner">
             {shot(d.slug) ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={shot(d.slug)!.src} alt={shot(d.slug)!.alt} />
+              <img src={shot(d.slug)!.src} alt={shot(d.slug)!.alt} width={1600} height={900} fetchPriority="high" decoding="async" />
             ) : (
               <ProjectArt slug={d.slug} height={420} />
             )}
@@ -268,7 +269,6 @@ export default async function DossierPage({ params }: { params: Promise<{ slug: 
       <section className="w-full max-w-5xl mx-auto px-6 py-24 text-center" style={{ paddingBottom: "8rem" }}>
         <div className="reveal hud-panel hud-corners p-8" style={{ position: "relative" }}>
           <span className="hud-c" />
-          <p className="font-mono" style={{ fontSize: "0.75rem", letterSpacing: 0, color: "var(--text-mute)", marginBottom: 14 }}>KEEP EXPLORING</p>
           <h2 className="font-display" style={{ fontSize: "1.4rem", fontWeight: 800, marginBottom: 22 }}>
             MORE <span className="neon">PROJECTS</span>
           </h2>
@@ -279,6 +279,15 @@ export default async function DossierPage({ params }: { params: Promise<{ slug: 
           </div>
         </div>
       </section>
-    </main>
+      </main>
+      <footer className="site-foot">
+        <p>&copy; 2026 Dev Sharma</p>
+        <nav aria-label="Elsewhere">
+          <Link href="/#missions">All projects</Link>
+          <a href={AUTHOR.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href={AUTHOR.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </nav>
+      </footer>
+    </>
   );
 }

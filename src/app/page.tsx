@@ -186,8 +186,9 @@ function CareerLog() {
       <header className="section-head">
         <h2 className="reveal">WHERE I&apos;VE <em>SHIPPED.</em></h2>
       </header>
-      <ol className="timeline">
+      <div className="timeline">
         <i className="timeline-beam" aria-hidden="true" />
+        <ol>
         {CAREER_LOG.map((e) => (
           <li key={e.company} className="reveal">
             <p className={`when ${e.status === "ACTIVE" ? "is-now" : ""}`}>{e.period.toLowerCase()}</p>
@@ -196,7 +197,8 @@ function CareerLog() {
             <ul>{e.bullets.map((b) => <li key={b}>{b}</li>)}</ul>
           </li>
         ))}
-      </ol>
+        </ol>
+      </div>
     </section>
   );
 }
@@ -252,18 +254,19 @@ function Comms() {
 
 export default function Home() {
   return (
-    <main className="w-full home">
+    <>
       <JsonLd data={{
         "@context": "https://schema.org",
         "@graph": [
-          { "@type": "Person", "@id": `${SITE_URL}/#person`, name: AUTHOR.name, url: `${SITE_URL}/`, jobTitle: "GenAI Engineer", sameAs: [AUTHOR.github, AUTHOR.linkedin] },
-          { "@type": "WebSite", url: `${SITE_URL}/`, name: "Dev Sharma — Portfolio", author: { "@id": `${SITE_URL}/#person` } },
+          { "@type": "Person", "@id": `${SITE_URL}/#person`, name: AUTHOR.name, url: `${SITE_URL}/`, jobTitle: "GenAI engineer", sameAs: [AUTHOR.github, AUTHOR.linkedin] },
+          { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: `${SITE_URL}/`, name: "Dev Sharma", author: { "@id": `${SITE_URL}/#person` } },
           { "@type": "ItemList", name: "Projects", itemListElement: DOSSIERS.map((d, i) => ({ "@type": "ListItem", position: i + 1, name: d.title, url: `${SITE_URL}/projects/${d.slug}` })) },
         ],
       }} />
       <TitleSequence />
       <Nav />
       <Cinema />
+      <main className="w-full home">
       <Hero />
       <Claim />
       <Skills />
@@ -271,7 +274,8 @@ export default function Home() {
       <Demo />
       <CareerLog />
       <Transmissions />
+      </main>
       <Comms />
-    </main>
+    </>
   );
 }
