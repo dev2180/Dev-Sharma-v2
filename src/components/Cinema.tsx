@@ -29,7 +29,8 @@ export function Cinema() {
 
         // The claim lights up word by word.
         q(".lit").forEach((p) => {
-          gsap.fromTo(p.querySelectorAll("span"), { opacity: 0.14 },
+          // the unlit words stay readable (3:1 contrast); the orange figure needs a higher floor
+          gsap.fromTo(p.querySelectorAll("span"), { opacity: (_i: number, el: Element) => (el.classList.contains("num") ? 0.7 : 0.45) },
             { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: scrub(p, "top 82%", "bottom 48%") });
         });
 
