@@ -214,19 +214,6 @@ header .navbar-grid .nav-resume { padding: 0.5rem 1.2rem; letter-spacing: 0; }
 ::selection { background: var(--primary); color: #0a0809; }
 :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: 4px; }
 
-.cursor-ring, .cursor-dot { position: fixed; top: 0; left: 0; z-index: 99990; pointer-events: none; opacity: 0; display: none; }
-html.has-cursor .cursor-ring, html.has-cursor .cursor-dot { display: grid; }
-html.cursor-live .cursor-ring, html.cursor-live .cursor-dot { opacity: 1; }
-.cursor-ring { width: 38px; height: 38px; margin: -19px 0 0 -19px; place-items: center; border: 1px solid rgba(243, 237, 228, 0.55); border-radius: 50%;
-  transition: width 0.45s var(--ease), height 0.45s var(--ease), margin 0.45s var(--ease), background 0.3s, border-color 0.3s, opacity 0.3s; mix-blend-mode: difference; }
-.cursor-ring span { font-size: 0; font-weight: 800; color: #0a0809; transition: font-size 0.3s var(--ease); }
-.cursor-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--primary); }
-html[data-cursor="link"] .cursor-ring { width: 64px; height: 64px; margin: -32px 0 0 -32px; border-color: var(--primary); }
-html[data-cursor="view"] .cursor-ring { width: 96px; height: 96px; margin: -48px 0 0 -48px; background: var(--text); border-color: var(--text); mix-blend-mode: normal; }
-html[data-cursor="view"] .cursor-ring span { font-size: 0.85rem; }
-html[data-cursor="view"] .cursor-dot { opacity: 0; }
-html[data-press] .cursor-ring { transform: scale(0.82); }
-
 /* link text rolls up to a duplicate on hover */
 .roll { display: inline-block; position: relative; overflow: hidden; vertical-align: bottom; line-height: 1.25; }
 .roll::after { content: attr(data-t); position: absolute; left: 0; top: 100%; }
