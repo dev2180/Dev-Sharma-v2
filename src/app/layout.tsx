@@ -7,6 +7,7 @@ import { RevealController } from "@/components/RevealController";
 import { UiEffects } from "@/components/UiEffects";
 import { ORIGIN, SITE_URL } from "@/lib/site";
 import { SoundSystem } from "@/components/SoundSystem";
+import { Polish } from "@/components/Polish";
 import { asset } from "@/lib/basePath";
 
 const display = Big_Shoulders_Display({ weight: ["700", "900"], subsets: ["latin"], variable: "--font-display" });
@@ -47,6 +48,7 @@ export default function RootLayout({
             __html: `
               // hold the opening animation until setup work is done (TitleSequence releases it)
               document.documentElement.classList.add("intro-wait");
+              try { if (sessionStorage.getItem("skip-intro")) { sessionStorage.removeItem("skip-intro"); document.documentElement.classList.add("seen-intro"); } } catch (e) {}
               setTimeout(function() { document.documentElement.classList.remove("intro-wait"); }, 4000);
               (function() {
               var r = sessionStorage.getItem('redirect');
@@ -82,6 +84,7 @@ export default function RootLayout({
         <a href="#content" className="skip-link">Skip to content</a>
         <UiEffects />
         <SoundSystem />
+        <Polish />
         <SmoothScroller />
         <RevealController />
         <div id="content">{children}</div>

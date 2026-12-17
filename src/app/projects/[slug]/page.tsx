@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Nav } from "@/components/Nav";
+import { HomeLink } from "@/components/HomeLink";
 import { ProjectArt } from "@/components/ProjectArt";
 import { human, shot } from "@/lib/shots";
 import { JsonLd } from "@/components/JsonLd";
@@ -64,9 +65,9 @@ export default async function DossierPage({ params }: { params: Promise<{ slug: 
 
       {/* ── DOSSIER HERO ─────────────────────────────────────── */}
       <section className="w-full max-w-7xl mx-auto px-6" style={{ paddingTop: "8rem", paddingBottom: "4rem" }}>
-        <Link href="/#missions" className="font-mono flex items-center gap-2" style={{ fontSize: "0.75rem", letterSpacing: 0, color: "var(--text-mute)", textDecoration: "none", marginBottom: "2.5rem" }}>
+        <HomeLink hash="missions" className="font-mono flex items-center gap-2" style={{ fontSize: "0.75rem", letterSpacing: 0, color: "var(--text-mute)", textDecoration: "none", marginBottom: "2.5rem" }}>
           All projects
-        </Link>
+        </HomeLink>
 
         <div className="hud-panel hud-corners" style={{ position: "relative", overflow: "hidden" }}>
           <span className="hud-c" />
@@ -105,7 +106,7 @@ export default async function DossierPage({ params }: { params: Promise<{ slug: 
               ) : (
                 <span className="private-note">Private repository</span>
               )}
-              <Link href="/#comms" className="btn-grid-ghost">Get in touch</Link>
+              <HomeLink hash="comms" className="btn-grid-ghost">Get in touch</HomeLink>
             </div>
           </div>
 
@@ -274,7 +275,7 @@ export default async function DossierPage({ params }: { params: Promise<{ slug: 
           </h2>
           <div className="flex flex-wrap gap-4 justify-center">
             <Link href={`/projects/${prev.slug}`} className="btn-grid-dim">◂ {prev.title}</Link>
-            <Link href="/#missions" className="btn-grid-ghost">ALL PROJECTS</Link>
+            <HomeLink hash="missions" className="btn-grid-ghost">ALL PROJECTS</HomeLink>
             <Link href={`/projects/${next.slug}`} className="btn-grid">{next.title} ▸</Link>
           </div>
         </div>
@@ -283,7 +284,7 @@ export default async function DossierPage({ params }: { params: Promise<{ slug: 
       <footer className="site-foot">
         <p>&copy; 2026 Dev Sharma</p>
         <nav aria-label="Elsewhere">
-          <Link href="/#missions">All projects</Link>
+          <HomeLink hash="missions">All projects</HomeLink>
           <a href={AUTHOR.github} target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href={AUTHOR.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </nav>

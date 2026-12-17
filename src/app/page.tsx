@@ -266,7 +266,7 @@ export default function Home() {
       <TitleSequence />
       <Nav />
       <Cinema />
-      <main className="w-full home">
+      <main id="top" className="w-full home">
       <Hero />
       <Claim />
       <Skills />
