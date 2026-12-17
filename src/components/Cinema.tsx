@@ -16,7 +16,7 @@ export function Cinema() {
     gsap.registerPlugin(ScrollTrigger);
     const mm = gsap.matchMedia();
     const q = (s: string) => gsap.utils.toArray<HTMLElement>(s);
-    const scrub = (trigger: Element, start: string, end: string) => ({ trigger, start, end, scrub: 0.6 });
+    const scrub = (trigger: Element, start: string, end: string) => ({ trigger, start, end, scrub: 1.4 });
 
     const raf = requestAnimationFrame(() => {
       mm.add("(prefers-reduced-motion: no-preference)", () => {
@@ -40,12 +40,12 @@ export function Cinema() {
             { clipPath: "inset(0% 0% 0% 0%)", ease: "none", scrollTrigger: scrub(scene, "top 85%", "top 12%") });
           const flip = scene.classList.contains("scene-flip");
           gsap.fromTo(scene.querySelector(".scene-frame"),
-            { rotateY: flip ? -26 : 26, rotateX: 10, z: -280, transformPerspective: 1400, transformOrigin: flip ? "0% 50%" : "100% 50%" },
+            { rotateY: flip ? -12 : 12, rotateX: 4, z: -90, transformPerspective: 1400, transformOrigin: flip ? "0% 50%" : "100% 50%" },
             { rotateY: 0, rotateX: 0, z: 0, ease: "none", scrollTrigger: scrub(scene, "top 92%", "top 14%") });
           gsap.fromTo(scene.querySelector(".scene-media"), { scale: 1.35 },
             { scale: 1, ease: "none", scrollTrigger: scrub(scene, "top bottom", "top top") });
           gsap.from(scene.querySelectorAll(".scene-line"), {
-            yPercent: 110, opacity: 0, rotateX: -75, transformOrigin: "50% 100%", transformPerspective: 800, duration: 1.1, stagger: 0.07, ease: "expo.out",
+            yPercent: 110, opacity: 0, duration: 2, stagger: 0.14, ease: "power3.out",
             scrollTrigger: { trigger: scene, start: "top 55%", toggleActions: "play none none reverse" },
           });
         });
@@ -75,7 +75,7 @@ export function Cinema() {
 
         q(".finale").forEach((f) => {
           gsap.from(f.querySelectorAll(".finale-line"), {
-            yPercent: 100, duration: 1.3, stagger: 0.12, ease: "expo.out",
+            yPercent: 100, duration: 2, stagger: 0.2, ease: "power3.out",
             scrollTrigger: { trigger: f, start: "top 60%" },
           });
           gsap.fromTo(f.querySelector(".horizon"), { scale: 0.4, opacity: 0 },

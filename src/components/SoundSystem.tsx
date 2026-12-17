@@ -216,7 +216,6 @@ export function SoundSystem() {
     let pref: string | null = null;
     try { pref = localStorage.getItem("music"); } catch {}
     if (pref === "off") return;
-    setHint(true);
     const first = (e: Event) => {
       if ((e.target as HTMLElement | null)?.closest?.(".sound-toggle")) return;
       cleanup();
