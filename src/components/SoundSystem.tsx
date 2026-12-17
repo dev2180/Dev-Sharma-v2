@@ -115,7 +115,7 @@ class GridAudio {
 
 const TRACK = "rOECerZHT7w"; // "Morning Light", Epic Spectrum
 
-interface YTPlayer { playVideo(): void; pauseVideo(): void; setVolume(v: number): void; destroy?(): void }
+interface YTPlayer { playVideo(): void; pauseVideo(): void; setVolume(v: number): void; seekTo(s: number, allowSeekAhead: boolean): void; getCurrentTime(): number; destroy?(): void }
 type YTApi = { Player: new (el: string, opts: object) => YTPlayer };
 let ytPromise: Promise<YTApi> | null = null;
 function loadYouTube(): Promise<YTApi> {
@@ -132,6 +132,7 @@ function loadYouTube(): Promise<YTApi> {
 export function SoundSystem() {
   const audioRef = useRef<GridAudio | null>(null);
   const [musicOn, setMusicOn] = useState(false);
+  const [hint, setHint] = useState(false);
 
   const enabledRef = useRef(false);
   const ytRef = useRef<YTPlayer | null>(null);
@@ -165,28 +166,79 @@ export function SoundSystem() {
     };
   }, []);
 
-  const toggleMusic = () => {
+  // Start the track (from the beginning, or from where it was a moment ago on another page).
+  const startMusic = () => {
     audioRef.current ??= new GridAudio();
-    const next = !musicOn;
-    enabledRef.current = next;
-    setMusicOn(next);
-    if (ytRef.current) {
-      if (next) { ytRef.current.playVideo(); } else { ytRef.current.pauseVideo(); }
-      return;
-    }
-    if (!next) return;
-    // First time on: load YouTube's player API and start the track (this click is the user gesture).
+    enabledRef.current = true;
+    setMusicOn(true);
+    setHint(false);
+    try { localStorage.setItem("music", "on"); } catch {}
+    if (ytRef.current) { ytRef.current.playVideo(); return; }
+    let resume = 0;
+    try {
+      const saved = JSON.parse(sessionStorage.getItem("music-pos") || "null");
+      if (saved && Date.now() - saved.at < 120000) resume = saved.t;
+    } catch {}
     loadYouTube().then((YT) => {
       ytRef.current = new YT.Player("yt-music", {
         videoId: TRACK,
         playerVars: { autoplay: 1, controls: 0, loop: 1, playlist: TRACK, playsinline: 1, rel: 0, disablekb: 1, fs: 0, modestbranding: 1 },
         events: {
-          onReady: (e: { target: YTPlayer }) => { e.target.setVolume(55); if (enabledRef.current) e.target.playVideo(); else e.target.pauseVideo(); },
-          onStateChange: (e: { data: number; target: YTPlayer }) => { if (e.data === 0) e.target.playVideo(); },
+          onReady: (e: { target: YTPlayer }) => {
+            e.target.setVolume(55);
+            if (resume > 1) e.target.seekTo(resume, true);
+            if (enabledRef.current) e.target.playVideo(); else e.target.pauseVideo();
+          },
+          onStateChange: (e: { data: number; target: YTPlayer }) => {
+            if (e.data === 0) e.target.playVideo();
+            // only the icon pauses it: if the browser paused it by itself, carry on
+            if (e.data === 2 && enabledRef.current) window.setTimeout(() => { if (enabledRef.current) e.target.playVideo(); }, 150);
+          },
         },
       });
     });
   };
+
+  const toggleMusic = () => {
+    if (musicOn) {
+      enabledRef.current = false;
+      setMusicOn(false);
+      try { localStorage.setItem("music", "off"); } catch {}
+      ytRef.current?.pauseVideo();
+    } else {
+      startMusic();
+    }
+  };
+
+  // The browser only allows sound after a tap or key press, so the track begins on the visitor's
+  // first one, anywhere on the page, unless they have paused it with the icon before.
+  useEffect(() => {
+    let pref: string | null = null;
+    try { pref = localStorage.getItem("music"); } catch {}
+    if (pref === "off") return;
+    setHint(true);
+    const first = (e: Event) => {
+      if ((e.target as HTMLElement | null)?.closest?.(".sound-toggle")) return;
+      cleanup();
+      if (!enabledRef.current) startMusic();
+    };
+    const evs = ["pointerdown", "mousedown", "touchstart", "touchend", "click", "keydown"] as const;
+    const cleanup = () => evs.forEach((n) => window.removeEventListener(n, first, true));
+    evs.forEach((n) => window.addEventListener(n, first, true));
+    return cleanup;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // remember the position so the track carries on across page loads, and recover after the tab was hidden
+  useEffect(() => {
+    const save = window.setInterval(() => {
+      const y = ytRef.current;
+      if (y && enabledRef.current) { try { sessionStorage.setItem("music-pos", JSON.stringify({ t: y.getCurrentTime(), at: Date.now() })); } catch {} }
+    }, 1000);
+    const onVis = () => { if (!document.hidden && enabledRef.current) ytRef.current?.playVideo(); };
+    document.addEventListener("visibilitychange", onVis);
+    return () => { window.clearInterval(save); document.removeEventListener("visibilitychange", onVis); };
+  }, []);
 
   return (
     <>
@@ -198,8 +250,9 @@ export function SoundSystem() {
       title={musicOn ? "Turn sound off" : "Turn sound on"}
       className="sound-toggle flex items-center justify-center"
       data-playing={musicOn ? "true" : undefined}
+      data-hint={hint && !musicOn ? "true" : undefined}
     >
-      <span className="sound-label" aria-hidden="true">{musicOn ? "Now playing · Morning Light" : "Sound on"}</span>
+      <span className="sound-label" aria-hidden="true">{musicOn ? "Now playing · Morning Light" : hint ? "Tap anywhere for music" : "Sound on"}</span>
       {musicOn ? (
         <span className="flex items-end" style={{ gap: 3, height: 16 }}>
           {[60, 100, 45, 80].map((h, i) => (

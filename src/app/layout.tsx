@@ -7,6 +7,7 @@ import { RevealController } from "@/components/RevealController";
 import { UiEffects } from "@/components/UiEffects";
 import { ORIGIN, SITE_URL } from "@/lib/site";
 import { SoundSystem } from "@/components/SoundSystem";
+import { Warp } from "@/components/Warp";
 import { asset } from "@/lib/basePath";
 
 const display = Big_Shoulders_Display({ weight: ["700", "900"], subsets: ["latin"], variable: "--font-display" });
@@ -81,6 +82,7 @@ export default function RootLayout({
         className={`${display.variable} ${body.variable} ${mono.variable} font-body antialiased`}
       >
         <a href="#content" className="skip-link">Skip to content</a>
+        <Warp />
         <UiEffects />
         <SoundSystem />
         <SmoothScroller />

@@ -246,3 +246,15 @@ html[data-nav="hidden"] header .navbar-grid { transform: translateY(-110%); }
 @keyframes label-fade { to { opacity: 0; } }
 @media (hover: none) { .sound-label { display: none; } }
 @media (prefers-reduced-motion: reduce) { .roll, header .navbar-grid { transition: none; } .titles::after { animation: none; content: ""; } }
+
+/* ─── Depth: star field behind the page, 3D framing ──────────── */
+.warp { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.scene-frame { will-change: transform; backface-visibility: hidden; }
+.skills, .timeline, .scene { perspective-origin: 50% 40%; }
+@media (prefers-reduced-motion: reduce) { .warp { display: none; } }
+
+/* a gentle nudge until the music starts: the label stays visible, on touch screens too */
+.sound-toggle[data-hint] .sound-label { opacity: 1; transform: translate(0, -50%); animation: hint-pulse 2.4s ease-in-out infinite; }
+@media (hover: none) { .sound-toggle[data-hint] .sound-label { display: block; } }
+@keyframes hint-pulse { 50% { opacity: 0.45; } }
+@media (prefers-reduced-motion: reduce) { .sound-toggle[data-hint] .sound-label { animation: none; } }

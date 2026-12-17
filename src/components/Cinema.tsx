@@ -24,6 +24,7 @@ export function Cinema() {
         q(".hero").forEach((hero) => {
           gsap.timeline({ scrollTrigger: scrub(hero, "top top", "bottom top") })
             .to(".hero-copy", { yPercent: -18, opacity: 0, ease: "none" }, 0)
+            .to(".hero-title", { rotateX: 22, z: -240, transformPerspective: 1000, transformOrigin: "50% 100%", ease: "none" }, 0)
             .to(".hero .light-field", { scale: 1.25, ease: "none" }, 0);
         });
 
@@ -38,10 +39,14 @@ export function Cinema() {
         q(".scene").forEach((scene) => {
           gsap.fromTo(scene.querySelector(".scene-frame"), { clipPath: "inset(18% 14% 18% 14%)" },
             { clipPath: "inset(0% 0% 0% 0%)", ease: "none", scrollTrigger: scrub(scene, "top 85%", "top 12%") });
+          const flip = scene.classList.contains("scene-flip");
+          gsap.fromTo(scene.querySelector(".scene-frame"),
+            { rotateY: flip ? -26 : 26, rotateX: 10, z: -280, transformPerspective: 1400, transformOrigin: flip ? "0% 50%" : "100% 50%" },
+            { rotateY: 0, rotateX: 0, z: 0, ease: "none", scrollTrigger: scrub(scene, "top 92%", "top 14%") });
           gsap.fromTo(scene.querySelector(".scene-media"), { scale: 1.35 },
             { scale: 1, ease: "none", scrollTrigger: scrub(scene, "top bottom", "top top") });
           gsap.from(scene.querySelectorAll(".scene-line"), {
-            yPercent: 110, opacity: 0, duration: 1.1, stagger: 0.07, ease: "expo.out",
+            yPercent: 110, opacity: 0, rotateX: -75, transformOrigin: "50% 100%", transformPerspective: 800, duration: 1.1, stagger: 0.07, ease: "expo.out",
             scrollTrigger: { trigger: scene, start: "top 55%", toggleActions: "play none none reverse" },
           });
         });
@@ -50,11 +55,18 @@ export function Cinema() {
           const right = row.dataset.dir === "1";
           gsap.fromTo(row, { xPercent: right ? -28 : 0 },
             { xPercent: right ? 0 : -28, ease: "none", scrollTrigger: scrub(row, "top bottom", "bottom top") });
+          gsap.fromTo(row, { rotateX: right ? 34 : -34, transformPerspective: 900 },
+            { rotateX: right ? -34 : 34, ease: "none", scrollTrigger: scrub(row, "top bottom", "bottom top") });
         });
 
         q(".timeline").forEach((tl) => {
           gsap.fromTo(tl.querySelector(".timeline-beam"), { scaleY: 0 },
             { scaleY: 1, ease: "none", scrollTrigger: scrub(tl, "top 70%", "bottom 60%") });
+        });
+
+        q(".timeline > ol > li").forEach((li) => {
+          gsap.fromTo(li.querySelector("h3"), { rotateX: -80, y: 36, opacity: 0.2, transformPerspective: 900, transformOrigin: "0% 100%" },
+            { rotateX: 0, y: 0, opacity: 1, ease: "none", scrollTrigger: scrub(li, "top 94%", "top 60%") });
         });
 
         q(".screen").forEach((el) => {
