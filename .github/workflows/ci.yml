@@ -1,0 +1,39 @@
+name: CI (test before merging)
+
+# Runs on every pull request into v2 and on every other branch, so a change is built and
+# checked before it is merged. Merging into v2 is what deploys the live site (deploy.yml).
+on:
+  pull_request:
+    branches: [v2]
+  push:
+    branches-ignore: [v2]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+      - run: npm ci
+      - name: Type check
+        run: npx tsc --noEmit
+      - name: Build the static site
+        run: npx next build
+        env:
+          NODE_ENV: production
+      - name: Keep the build so it can be opened and tested
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-preview-${{ github.sha }}
+          path: out
+          retention-days: 7
