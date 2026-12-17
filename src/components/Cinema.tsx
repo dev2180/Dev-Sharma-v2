@@ -24,7 +24,6 @@ export function Cinema() {
         q(".hero").forEach((hero) => {
           gsap.timeline({ scrollTrigger: scrub(hero, "top top", "bottom top") })
             .to(".hero-copy", { yPercent: -18, opacity: 0, ease: "none" }, 0)
-            .to(".hero-title", { rotateX: 22, z: -240, transformPerspective: 1000, transformOrigin: "50% 100%", ease: "none" }, 0)
             .to(".hero .light-field", { scale: 1.25, ease: "none" }, 0);
         });
 

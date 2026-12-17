@@ -258,3 +258,10 @@ html[data-nav="hidden"] header .navbar-grid { transform: translateY(-110%); }
 @media (hover: none) { .sound-toggle[data-hint] .sound-label { display: block; } }
 @keyframes hint-pulse { 50% { opacity: 0.45; } }
 @media (prefers-reduced-motion: reduce) { .sound-toggle[data-hint] .sound-label { animation: none; } }
+
+/* Show whole screenshots: never crop the artwork's own titles at the frame edge */
+.scene-media img, .dossier-banner img { object-fit: contain; object-position: center; background: #09080b; }
+
+/* smoother hero: keep moving text on its own compositor layer */
+.hero-copy, .hero-word, .grain { will-change: transform; }
+.hero-word { backface-visibility: hidden; }

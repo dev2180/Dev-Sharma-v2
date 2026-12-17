@@ -17,7 +17,7 @@ export function Warp() {
     if (!ctx) return;
 
     let w = 0, h = 0, f = 0;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = 1;
     const count = window.innerWidth < 700 ? 90 : 170;
     const stars = Array.from({ length: count }, () => ({ x: Math.random() * 2 - 1, y: Math.random() * 2 - 1, z: Math.random() * 0.98 + 0.02, hue: Math.random() }));
 
@@ -37,6 +37,8 @@ export function Warp() {
       vel = vel * 0.9 + Math.min(Math.abs(y - lastY), 160) * 0.1; lastY = y;
       const speed = (0.035 + vel * 0.022) * dt * 6;
       ctx.clearRect(0, 0, w, h);
+      // nothing to see behind the hero, so do no work until the visitor scrolls past it
+      if (y < h * 0.7) { last = now; raf = requestAnimationFrame(frame); return; }
       for (const s of stars) {
         const zPrev = s.z;
         s.z -= speed * (0.4 + s.z);
